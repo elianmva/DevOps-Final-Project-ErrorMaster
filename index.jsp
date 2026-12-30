@@ -26,6 +26,10 @@
             title = "Jenkins";
             explanation = "כשל בבנייה יכול להתרחש בכל אחד משלבי העבודה ב־Jenkins.";
             action = "פתחו את Console Output וחפשו את השגיאה הראשונה בשלב שנכשל.";
+        } else if (issue.equals("300")) {
+            title = "300 - Multiple Choices";
+            explanation = "לבקשה יש יותר מתגובה או מכתובת יעד אפשרית אחת.";
+            action = "בדקו את הגדרות הניתוב בשרת וודאו שמוגדר נתיב ברירת מחדל ברור.";  
         } else {
             error = "הערך לא מוכר. נסו אחת מהדוגמאות שמעל שדה הקלט.";
         }
@@ -49,12 +53,13 @@
             <li><b>404</b> – בדקו את שם התיקייה ואת האותיות הגדולות והקטנות בנתיב. נסו לפתוח את הקובץ ישירות.</li>
             <li><b>OOM</b> – השוו את צריכת הזיכרון למגבלה שהוגדרה לתהליך ובדקו אם הצריכה ירדה כשהעומס פחת.</li>
             <li><b>Jenkins</b> – השוו את ההרצה שנכשלה להרצה האחרונה שהצליחה ובדקו מה השתנה בקוד ובהגדרות הבנייה.</li>
+            <li><b>300</b> – בדקו אם מוגדרות הפניות כפולות או כמה גרסאות לאותו משאב בהגדרות השרת.</li>
         </ul>
         <a href="index.jsp">חזרה לאבחון</a>
     <% } else { %>
         <form action="index.jsp" method="get">
             <label for="issue">הזינו קוד שגיאה או שם שירות</label>
-            <p>לדוגמה <bdi>502, 404, OOM, Jenkins</bdi></p>
+            <p>לדוגמה <bdi>502, 404, 300, OOM, Jenkins</bdi></p>
             <input type="text" id="issue" name="issue" dir="ltr" maxlength="64">
             <button type="submit" id="diagnose">אבחן תקלה</button>
         </form>
